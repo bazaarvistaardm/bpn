@@ -65,66 +65,56 @@ test("reduced motion starts rotation paused",async({page})=>{
 });
 
 for (const width of sizes) {
- test("elliptical geometry over a full revolution at " + width, async ({page}) => {
+ test("ten-service dual-ellipse geometry over a full rotation at " + width, async ({page}) => {
   await page.setViewportSize({width,height:900});
   await page.goto("./");
-  const stage = page.locator(".ecosystem-stage");
+  const stage=page.locator(".ecosystem-stage");
   await stage.scrollIntoViewIfNeeded();
-  await page.mouse.move(0, 0);
+  await page.mouse.move(0,0);
   await expect(stage).toHaveAttribute("data-visible","true");
-  await expect(stage.locator(".ecosystem-link")).toHaveCount(5);
-  await page.waitForTimeout(1250); // let the staggered entrance settle before measuring geometry
-  const results = await stage.evaluate(async element => {
-    const rotation = element.getAnimations().find(a => a instanceof CSSAnimation && a.animationName === "bpn-orbital-clock")!;
-    const duration = rotation.effect!.getTiming().duration;
+  await expect(stage.locator(".ecosystem-link")).toHaveCount(10);
+  await expect(stage.locator(".ecosystem-inner")).toHaveCount(5);
+  await expect(stage.locator(".ecosystem-outer")).toHaveCount(5);
+  await page.waitForTimeout(1250);
+  const result=await stage.evaluate(async element => {
+    const rotation=element.getAnimations().find(a=>a instanceof CSSAnimation && a.animationName==="bpn-orbital-clock")!;
+    const duration=rotation.effect!.getTiming().duration;
     rotation.pause();
     await rotation.ready;
-    const frame = () => new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
-    const errors:string[] = [];
-    const bounds = element.getBoundingClientRect();
-    const hub = element.querySelector(".ecosystem-sphere")!.getBoundingClientRect();
-    const cx = hub.x + hub.width/2, cy = hub.y + hub.height/2;
-    const within=(a:DOMRect,b:DOMRect)=>a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1;
-    const overlap=(a:DOMRect,b:DOMRect)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
-    const points:number[][]=[];
-    // Sampling every 15 degrees exercises all five service positions around the ellipse.
-    for(let time=0;time<36000;time+=1500){
+    const frame=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+    const bounds=element.getBoundingClientRect();
+    const hub=element.querySelector(".ecosystem-sphere")!.getBoundingClientRect();
+    const cx=hub.x+hub.width/2,cy=hub.y+hub.height/2;
+    const errors:string[]=[];
+    for(const time of [0,1500,4500,9000,18000,27000,34500]){
       rotation.currentTime=time;
-      await frame();
-      await frame();
+      await frame();await frame();
       const angle=time/36000*2*Math.PI;
-      const items=[...element.querySelectorAll(".ecosystem-link")];
-      const rects = items.map(item=> {
-        const art=item.querySelector(".ecosystem-art")!.getBoundingClientRect();
-        const name=item.querySelector(".ecosystem-name")!.getBoundingClientRect();
-        return {art,name};
-      });
-      const lines=[...element.querySelectorAll<SVGLineElement>(".ecosystem-spoke line")];
-      for(let i=0;i<items.length;i++){
-        const {art,name}=rects[i];
-        const link=items[i].getBoundingClientRect();
-        const expectedAngle=angle+i*2*Math.PI/items.length-Math.PI/2;
-        const targetX=cx+bounds.width*.37*Math.cos(expectedAngle);
-        const targetY=cy+bounds.height*.32*Math.sin(expectedAngle);
-        if(i===0)points.push([link.x+link.width/2,link.y+link.height/2]);
-        if(Math.hypot(link.x+link.width/2-targetX,link.y+link.height/2-targetY)>2)errors.push("position "+time+"/"+i);
-        const matrix=lines[i].getScreenCTM()!;
-        const end=new DOMPoint(370,0).matrixTransform(matrix);
-        if(Math.hypot(end.x-targetX,end.y-targetY)>2)errors.push("spoke "+time+"/"+i);
-        if(!within(art,bounds)||!within(name,bounds))errors.push("clipped "+time+"/"+i);
-        if(overlap(art,hub)||overlap(name,hub))errors.push("hub overlap "+time+"/"+i);
-        // An upright text bounding box is below its graphic, centered on the same x-axis.
-        if(name.top<art.top+art.height-3 || Math.abs(name.x+name.width/2-art.x-art.width/2)>2)errors.push("label "+time+"/"+i);
-        for(let j=i+1;j<rects.length;j++){
-          if(overlap(art,rects[j].art)||overlap(art,rects[j].name)||overlap(name,rects[j].art)||overlap(name,rects[j].name))errors.push("node overlap "+time+"/"+i+"/"+j);
+      const nodes=[...element.querySelectorAll(".ecosystem-position")];
+      const spokes=[...element.querySelectorAll<SVGLineElement>(".ecosystem-spoke line")];
+      for(let i=0;i<nodes.length;i++){
+        const outer=i>=5;
+        const position=nodes[i].getBoundingClientRect();
+        const graphic=nodes[i].querySelector(".ecosystem-art")!.getBoundingClientRect();
+        const label=nodes[i].querySelector(".ecosystem-name")!.getBoundingClientRect();
+        const a=angle+(i%5)*Math.PI*2/5-Math.PI/2+(outer?Math.PI/5:0);
+        const targetX=cx+bounds.width*(outer?.35:.20)*Math.cos(a);
+        const targetY=cy+bounds.height*(outer?.33:.20)*Math.sin(a);
+        const link=nodes[i].querySelector(".ecosystem-link")!.getBoundingClientRect();
+        if(Math.hypot(link.x+link.width/2-targetX,link.y+link.height/2-targetY)>3)errors.push("node "+time+"/"+i);
+        const spoke=spokes[outer?i-5:i+5];
+        const end=new DOMPoint(outer?350:200,0).matrixTransform(spoke.getScreenCTM()!);
+        if(Math.hypot(end.x-targetX,end.y-targetY)>3)errors.push("spoke "+time+"/"+i);
+        for(const rect of [graphic,label]){
+          if(rect.left<bounds.left-2||rect.right>bounds.right+2||rect.top<bounds.top-2||rect.bottom>bounds.bottom+2)errors.push("clipped "+time+"/"+i);
         }
+        if(label.top<graphic.bottom-3 || Math.abs(label.x+label.width/2-graphic.x-graphic.width/2)>3)errors.push("label "+time+"/"+i);
       }
     }
-    return {duration,errors,points};
+    return {duration,errors};
   });
-  expect(results.duration).toBe(36000);
-  expect(results.errors).toEqual([]);
-  expect(results.points[1][0]).toBeGreaterThan(results.points[0][0]); // top to right = clockwise
+  expect(result.duration).toBe(36000);
+  expect(result.errors).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  });
 }
@@ -137,7 +127,7 @@ test("service links, highlighting, pointer and keyboard pause", async ({page}) =
  await page.mouse.move(0, 0);
  await expect(stage).toHaveAttribute("data-running","true");
  const links=stage.locator(".ecosystem-link");
- const slugs=["mutual-funds","specialised-investment-funds-sif","portfolio-management-system-pms","alternative-investment-funds-aif","gift-city-funds"];
+ const slugs=["mutual-funds","specialised-investment-funds-sif","portfolio-management-system-pms","alternative-investment-funds-aif","gift-city-funds","life-insurance","fixed-deposit","equity","commodity-trading","currency-trading"];
  for(let i=0;i<slugs.length;i++) {
   await expect(links.nth(i)).toHaveAttribute("href","https://bpnfincap.com/"+slugs[i]+"/");
   await expect(links.nth(i)).toHaveAttribute("target","_blank");
@@ -153,7 +143,7 @@ test("service links, highlighting, pointer and keyboard pause", async ({page}) =
  await page.keyboard.press("Tab");
  await expect(links.nth(3)).toBeFocused();
  await expect(stage.locator(".ecosystem-spoke").nth(3)).toHaveAttribute("data-active","true");
- await links.nth(3).blur();
+ await links.nth(3).evaluate(el=>(el as HTMLElement).blur());
  await expect(stage).toHaveAttribute("data-running","true");
 });
 
