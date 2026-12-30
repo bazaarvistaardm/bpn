@@ -189,3 +189,79 @@ test("all supporting services and member profiles are accurate links within the 
  }
  await expect(page.locator("meta[name=robots]")).toHaveAttribute("content",/noindex/);
 });
+
+/**
+ * Cross-device page-wide layout audit: run on the generated /bpn static export.
+ * Check actual visible contents (not just the root scrollWidth), navigation,
+ * dialogs, focus and every major section. No physical-device claim is implied.
+ */
+const auditViewports = [
+ {width:320,height:568},{width:360,height:640},{width:375,height:667},
+ {width:390,height:844},{width:393,height:852},{width:414,height:896},
+ {width:430,height:932},{width:600,height:960},{width:768,height:1024},
+ {width:820,height:1180},{width:1024,height:768},{width:1180,height:820},
+ {width:1280,height:800},{width:1366,height:768},{width:1440,height:900},
+ {width:1920,height:1080},{width:2560,height:1440},{width:3440,height:1440},
+ {width:667,height:375},{width:844,height:390}
+];
+for (const viewport of auditViewports) {
+ test("full-page responsive audit " + viewport.width + "x" + viewport.height, async ({page}) => {
+  await page.setViewportSize(viewport);
+  const errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  await page.goto("./");
+  await page.evaluate(()=>document.fonts.ready);
+  const selectors=["header",".hero",".facts","#products",".ecosystem-stage",".compare","#services","#ladder","#about","#team","#investor","#contact","footer"];
+  for(const selector of selectors){
+   const node=page.locator(selector).first();
+   await expect(node).toBeVisible();
+   await node.scrollIntoViewIfNeeded();
+   const violations=await page.evaluate(({selector,width})=>{
+    const root=document.querySelector(selector)!;
+    const allowed=2;
+    const result:string[]=[];
+    const viewportRight=width+allowed;
+    const check=(el:Element)=>{
+      const styles=getComputedStyle(el);
+      if(styles.display==="none"||styles.visibility==="hidden"||Number(styles.opacity)===0)return;
+      const r=el.getBoundingClientRect();
+      if(!r.width||!r.height)return;
+      // Ignore intentionally full-width decorative layers and transformed orbital SVG.
+      if(el.matches("svg,.ecosystem-position,.ecosystem-tracks,.ecosystem-spoke,.hero-image"))return;
+      if(r.left< -allowed||r.right>viewportRight)result.push(el.tagName.toLowerCase()+"."+String(el.className).slice(0,55)+" ["+r.left.toFixed(1)+","+r.right.toFixed(1)+"]");
+    };
+    check(root);
+    for(const el of root.querySelectorAll("h1,h2,h3,p,a,button,select,input,.brand-official,.profile,.profile-details,.resource,.service-entry,.contact-topic,.choice"))check(el);
+    return result;
+   },{selector,width:viewport.width});
+   expect(violations,selector+" viewport clipping").toEqual([]);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width+2);
+  const header=page.locator(".header-inner");
+  const headerCollision=await header.evaluate(el=>{
+   const brand=el.querySelector(".brand")!.getBoundingClientRect();
+   const login=el.querySelector(".login")!.getBoundingClientRect();
+   const menu=el.querySelector(".hamb")!;
+   const nav=el.querySelector("nav")!;
+   const menuVisible=getComputedStyle(menu).display!=="none";
+   const right=menuVisible?menu.getBoundingClientRect():nav.getBoundingClientRect();
+   return brand.right>login.left+1||login.right>right.left+1;
+  });
+  expect(headerCollision,"header elements overlap").toBe(false);
+  if(viewport.width<=750){
+   const menu=page.getByRole("button",{name:"Open navigation"});
+   await expect(menu).toBeVisible();
+   await menu.click();
+   await expect(page.getByRole("link",{name:"Contact Us",exact:true})).toBeVisible();
+   await page.getByRole("button",{name:"Close navigation"}).click();
+  }
+  await page.getByRole("button",{name:"Client Login"}).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  const dialogFits=await page.getByRole("dialog").evaluate(el=>{
+   const r=el.getBoundingClientRect();return r.left>=-2&&r.right<=innerWidth+2&&r.height<=innerHeight+2;
+  });
+  expect(dialogFits,"login dialog fits viewport").toBe(true);
+  await page.keyboard.press("Escape");
+  expect(errors).toEqual([]);
+ });
+}
