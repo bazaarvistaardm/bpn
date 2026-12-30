@@ -92,7 +92,6 @@ dialog::backdrop{background:#051f1ec2;backdrop-filter:blur(4px)}
 @media(max-width:360px){.login{padding-inline:8px}.top-inner{font-size:9px}.pair select{font-size:12px}.compare{padding:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}.hero-image{transform:none!important}}
 
-.preview-notice{background:#f4e7c9;color:#4a3b25;text-align:center;padding:6px 12px;font-size:11px;line-height:1.4}.preview-notice a{font-weight:700;text-decoration:underline;text-underline-offset:2px}
 
 /* A tailored BPN client-presentation design. Original logo, artwork and
    editorial profile cards replace the generic identity and profile tiles. */

@@ -37,7 +37,7 @@ for(const width of sizes){
    await page.keyboard.press("Escape");
   }
   await expect(page.locator(".orbit-control")).toHaveCount(0);
-  await expect(page.getByRole("link",{name:"Official website"})).toHaveCount(0);
+  await expect(page.locator(".preview-notice")).toHaveCount(0);
   await page.getByRole("button",{name:"Financial Calculators"}).click();
   await expect(page.locator(".resource-grid a")).toHaveCount(8);
   await page.getByRole("button",{name:"Downloads & Learning"}).click();
@@ -49,7 +49,7 @@ for(const width of sizes){
   await expect(page.locator(".service-entry")).toHaveCount(5);
   await page.locator(".service-entry").first().click();
   await expect(page.getByRole("dialog")).toContainText("What to check");
-  await expect(page.getByRole("link",{name:"View on BPN Fincap"})).toHaveAttribute("href","https://bpnfincap.com/life-insurance/");
+  await expect(page.getByRole("link",{name:"Explore service details"})).toHaveAttribute("href","https://bpnfincap.com/life-insurance/");
   await page.keyboard.press("Escape");
   await page.getByLabel("What would you like to discuss?").selectOption("GIFT City Funds");
   const emailHref=await page.getByRole("link",{name:"Email the BPN team"}).getAttribute("href");
@@ -185,7 +185,7 @@ test("all supporting services and member profiles are accurate links within the 
  const slugs=["life-insurance","fixed-deposit","equity","commodity-trading","currency-trading"];
  for(let index=0;index<slugs.length;index++){
   await page.locator(".service-entry").nth(index).click();
-  await expect(page.getByRole("link",{name:"View on BPN Fincap"})).toHaveAttribute("href","https://bpnfincap.com/"+slugs[index]+"/");
+  await expect(page.getByRole("link",{name:"Explore service details"})).toHaveAttribute("href","https://bpnfincap.com/"+slugs[index]+"/");
   await page.keyboard.press("Escape");
  }
  const people=[["A.K. Nigam","CEO & Director"],["Namita Nigam","Director"],["Kanika Gupta","Corporate Psychologist"],["Ekta Nigam","Manager Elite Group"]];
@@ -194,7 +194,7 @@ test("all supporting services and member profiles are accurate links within the 
   const dialog=page.getByRole("dialog");
   await expect(dialog.getByRole("heading",{name,exact:true})).toBeVisible();
   await expect(dialog).toContainText(role);
-  await expect(dialog.getByRole("link",{name:"Team profiles at BPN"})).toHaveAttribute("href","https://bpnfincap.com/our-team/");
+  await expect(dialog.getByRole("link",{name:"More about the team"})).toHaveAttribute("href","https://bpnfincap.com/our-team/");
   await page.keyboard.press("Escape");
  }
  await expect(page.locator("meta[name=robots]")).toHaveAttribute("content",/noindex/);
