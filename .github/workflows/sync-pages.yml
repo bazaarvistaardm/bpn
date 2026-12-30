@@ -6,6 +6,7 @@ on:
       - 'components/ServiceEcosystem.tsx'
       - 'app/service-ecosystem.css'
       - 'tests/site.spec.ts'
+      - 'app/globals.css'
       - '.github/workflows/sync-pages.yml'
   workflow_dispatch:
 
