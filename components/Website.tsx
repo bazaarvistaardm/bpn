@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { groups, people, products, source } from "./content";
+import { ServiceEcosystem } from "./ServiceEcosystem";
 
 type Detail = { kind: "product" | "team"; index: number } | {kind:"login" | "review"};
 const reviewEmail = "mailto:services@bpnfincap.com";
@@ -36,28 +37,12 @@ function Hero({open}:{open:(d:Detail)=>void}){
 const features=[["◈","Since 2009","A legacy of trust"],["◎","Client First","Your goals, our priority"],["▱","Multi-Product","Diverse investment options"],["✧","Experienced Team","30+ years of financial expertise"],["▤","Transparency","Clear, regular reporting"]];
 function Features(){return <section className="features" aria-label="About BPN Fincap"><div className="wrap facts">{features.map(([symbol,title,copy])=><div className="fact" key={title}><span aria-hidden="true">{symbol}</span><div><strong>{title}</strong><small>{copy}</small></div></div>)}</div></section>}
 function ProductArt({index}:{index:number}){return <span aria-hidden="true" className="art" style={{"--i":index} as CSSProperties}/>}
-function Orbit({open}:{open:(d:Detail)=>void}){
- const reduced=useReducedMotion();
- const root=useRef<HTMLDivElement>(null);
- const [paused,setPaused]=useState<boolean|null>(null);
- const [hover,setHover]=useState(false);
- const [focus,setFocus]=useState(false);
- const [visible,setVisible]=useState(false);
- const animationPaused=paused??Boolean(reduced);
- useEffect(()=>{const node=root.current;if(!node)return;const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting));observer.observe(node);return()=>observer.disconnect()},[]);
- const rotation=animationPaused||hover||focus||!visible?"paused":"running";
- return <div><div ref={root} className="orbit" style={{"--rotation":rotation} as CSSProperties}
- onPointerEnter={()=>setHover(true)} onPointerLeave={()=>setHover(false)} onFocusCapture={()=>setFocus(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setFocus(false)}}>
- <div className="orbit-lines" aria-hidden="true"/><div className="hub"><b>BPN</b><small>FINCAP</small></div>
- <div className="rotor">{products.map((p,i)=><div className="orbit-arm" key={p.slug} style={{"--angle":(i*72-90)+"deg"} as CSSProperties}><button className="orbit-item" onClick={()=>open({kind:"product",index:i})}><ProductArt index={i}/><span>{p.name} ↗</span></button></div>)}</div>
- </div><button className="orbit-control" aria-pressed={animationPaused} onClick={()=>setPaused(!animationPaused)}>{animationPaused?"Play rotation":"Pause rotation"}</button></div>
-}
 function Comparison({open}:{open:(d:Detail)=>void}){
  const [pair,setPair]=useState<[number,number]>([0,1]);
  function update(column:number,value:number){setPair(old=>{const next:[number,number]=[...old];if(next[1-column]===value)next[1-column]=next[column];next[column]=value;return next})}
  return <div className="compare"><h3>Compare investments</h3><div className="pair">{pair.map((index,col)=><label key={col}>{col===0?"First product":"Second product"}<select value={index} onChange={e=>update(col,Number(e.target.value))}>{products.map((p,i)=><option key={p.slug} value={i}>{p.name}</option>)}</select></label>)}</div><div className="pair" aria-live="polite">{pair.map((index,col)=>{const p=products[index];return <div className="choice" key={col}><b>{p.title}</b><p>{p.summary}</p><b>Ask before investing</b><p>{p.question}</p><button className="link" onClick={()=>open({kind:"product",index})}>{p.name} →</button></div>})}</div></div>
 }
-function Products({open}:{open:(d:Detail)=>void}){return <section className="section products" id="products"><div className="wrap"><Reveal><div className="sectionhead"><div><Tag>Investment options</Tag><h2>Our Wealth Products</h2></div><a className="link" href="#ladder">Explore the BPN Wealth Ladder →</a></div></Reveal><div className="showcase"><Orbit open={open}/><Comparison open={open}/></div></div></section>}
+function Products({open}:{open:(d:Detail)=>void}){return <section className="section products" id="products"><div className="wrap"><Reveal><div className="sectionhead"><div><Tag>Investment options</Tag><h2>Our Wealth Products</h2></div><a className="link" href="#ladder">Explore the BPN Wealth Ladder →</a></div></Reveal><div className="showcase"><ServiceEcosystem/><Comparison open={open}/></div></div></section>}
 const ladder=[["Build","Mutual Funds","Start with a diversified fund."],["Enhance","MF + SIF","Explore specialised strategies."],["Grow","SIF + PMS","Consider an individual portfolio."],["Diversify","PMS + AIF","Explore alternative assets."],["Global","AIF + GIFT City","Look at international markets."]];
 function Ladder(){return <section id="ladder" className="section paper"><div className="wrap"><Reveal><Tag>Investment approach</Tag><h2>The BPN Wealth Ladder</h2><ol className="steps">{ladder.map(([title,product,copy],i)=><li key={title}><span>{String(i+1).padStart(2,"0")}</span><b>{title}</b><strong>{product}</strong><small>{copy}</small></li>)}</ol><p className="note">These combinations illustrate BPN’s approach. Your goals, time horizon, risk tolerance and eligibility determine which products may suit you. You don’t have to move through every step.</p></Reveal></div></section>}
 function About({open}:{open:(d:Detail)=>void}){return <section id="about" className="section"><div className="wrap"><Reveal><div className="story"><div><Tag>About us</Tag><h2>From Lucknow,<br/><em>since July 2009.</em></h2></div><div><p>The late Shri B.P. Nigam founded BPN Fincap Private Limited in July 2009 to help more people in India understand financial products and make informed decisions.</p><p>Today, the Lucknow team works in financial services and investment distribution, continuing the founder’s focus on financial literacy.</p><div className="flex flex-wrap gap-5"><External className="link" href={source+"about-us/"}>Company story</External><External className="link" href={source+"awards-achievements/"}>Awards &amp; Achievements</External></div></div></div></Reveal><div id="team"><Reveal><Tag>Our people</Tag><h2>Meet the team</h2><div className="teamgrid">{people.map(([initial,name,role],i)=><button className="profile" key={name} onClick={()=>open({kind:"team",index:i})}><span className="avatar">{initial}</span><b>{name}</b><small>{role}</small><span className="profile-arrow" aria-hidden="true">→</span></button>)}</div></Reveal></div></div></section>}

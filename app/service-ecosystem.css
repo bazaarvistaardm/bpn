@@ -1,0 +1,175 @@
+/* Elliptical layout: a single shared angle keeps all five spokes in sync.
+   Translation is proportional to the stage, then every link counter-rotates
+   against its frame to keep both its visual and its text upright. */
+@property --bpn-orbit-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.products .showcase {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(30px, 4vw, 60px);
+  align-items: stretch;
+}
+.products .compare { width: min(100%, 850px); margin-inline: auto; }
+.service-ecosystem { width: 100%; margin-inline: auto; }
+.ecosystem-stage {
+  --bpn-orbit-angle: 0deg;
+  --node-size: clamp(54px, 12.3cqw, 132px);
+  --hub-size: clamp(66px, 16cqw, 166px);
+  --label-size: clamp(10px, 1.65cqw, 16px);
+  --theta: calc(var(--bpn-orbit-angle) + var(--phase, 0deg));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  container-type: inline-size;
+  width: min(100%, 1060px);
+  height: clamp(285px, 53vw, 610px);
+  margin: auto;
+  background: radial-gradient(ellipse at center, #50807429, #3d746d0c 38%, transparent 70%);
+  animation: bpn-orbital-clock 36s linear infinite;
+  animation-play-state: paused;
+}
+.ecosystem-stage[data-running="true"] { animation-play-state: running; }
+@keyframes bpn-orbital-clock { to { --bpn-orbit-angle: 360deg; } }
+.ecosystem-tracks { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.ecosystem-tracks ellipse { fill:none; vector-effect:non-scaling-stroke; }
+.ecosystem-track-primary { stroke:#e6cc8b5c; stroke-width:1.2; }
+.ecosystem-track-secondary { stroke:#ead5a22d; stroke-width:1; stroke-dasharray:2 9; }
+.ecosystem-track-inner { stroke:#a0c9b423; stroke-width:1; }
+.ecosystem-spoke {
+  transform: rotate(calc(var(--bpn-orbit-angle) + var(--phase)));
+  transform-origin: 0 0;
+  transform-box: view-box;
+  color: #d7bb7865;
+  transition: color .25s;
+}
+.ecosystem-spoke line { stroke:currentColor; stroke-width:1.1; }
+.ecosystem-spoke circle { fill:currentColor; }
+.ecosystem-spoke[data-active="true"] { color:#ffe2a2; filter:drop-shadow(0 0 5px #efc67d); }
+.ecosystem-spoke[data-active="true"] line { stroke-width:2; }
+
+.ecosystem-hub {
+  position:absolute;
+  z-index:2;
+  pointer-events:none;
+  left:50%; top:50%;
+  width:var(--hub-size); aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  box-shadow:0 0 45px #cda76820,0 16px 40px #001e20a3;
+}
+.ecosystem-sphere {
+  position:relative;
+  width:100%; height:100%;
+  display:grid; place-items:center;
+  border-radius:50%;
+  overflow:hidden;
+  background:radial-gradient(circle at 35% 24%, #fffff9 0%, #f3f0e1 31%, #b6c7b7 58%, #537e73 77%, #214e47 91%, #123f3e 100%);
+  border:1px solid #f6df9b9c;
+  box-shadow:inset -5px -9px 16px #001e2044,inset 2px 5px 12px #ffffffbb;
+}
+.ecosystem-sphere::before {
+  content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
+  background:radial-gradient(ellipse at 32% 12%,#fff9,transparent 35%),radial-gradient(ellipse at 73% 89%,#e3c58b26,transparent 34%);
+}
+.ecosystem-logo {
+  position:relative; width:78%; aspect-ratio:18/7;
+  background:url("./assets/images/bpn-official-logo.png") center/contain no-repeat;
+  mix-blend-mode:multiply;
+}
+.ecosystem-hub-ring {
+  position:absolute; inset:-12%; border-radius:50%; border:1px solid #e1bc7b58;
+  border-top:2px solid #ffdf95; border-bottom:2px solid #98c0ab;
+  box-shadow:0 0 15px #cfa87327;
+  animation:bpn-hub-ring 54s linear infinite;
+  animation-play-state:paused;
+}
+.ecosystem-stage[data-visible="true"] .ecosystem-hub-ring { animation-play-state:running; }
+.ecosystem-hub-ring::after { content:""; position:absolute; inset:-6%; border-radius:50%; border:1px dashed #dfc68e49; }
+@keyframes bpn-hub-ring { to { transform:rotate(360deg); } }
+
+.ecosystem-position {
+  --theta:calc(var(--bpn-orbit-angle) + var(--phase));
+  position:absolute; inset:0;
+  transform:translate(calc(37% * cos(var(--theta))),calc(32% * sin(var(--theta))));
+  pointer-events:none;
+  z-index:3;
+}
+.ecosystem-position[data-active="true"] { z-index:4; }
+.ecosystem-upright-frame {
+  position:absolute; left:50%; top:50%;
+  width:0; height:0;
+  transform:rotate(var(--theta));
+}
+.ecosystem-link {
+  position:absolute; top:0; left:0;
+  display:block;
+  width:var(--node-size);
+  transform:rotate(calc(0deg - var(--theta))) translate(-50%,-50%);
+  transform-origin:0 0;
+  pointer-events:auto;
+  color:#fffef9;
+  outline-offset:5px;
+  border-radius:50%;
+  -webkit-tap-highlight-color:#f2cf944d;
+}
+.ecosystem-entry { display:block; position:relative; width:100%; }
+.ecosystem-stage[data-visible="true"] .ecosystem-entry {
+  animation:bpn-ecosystem-enter .8s cubic-bezier(.22,.75,.3,1) both;
+  animation-delay:calc(var(--index) * 90ms);
+}
+@keyframes bpn-ecosystem-enter {
+  from { opacity:0; transform:translateY(14px) scale(.75); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+.ecosystem-float { display:block; animation:bpn-ecosystem-float 4.8s ease-in-out infinite; animation-delay:calc(var(--index) * -0.83s); animation-play-state:paused; }
+.ecosystem-stage[data-running="true"] .ecosystem-float { animation-play-state:running; }
+@keyframes bpn-ecosystem-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+.ecosystem-art {
+  display:block; width:100%; aspect-ratio:1;
+  border-radius:50%;
+  background-image:url("./assets/images/service-ecosystem.webp");
+  background-size:300% 200%;
+  background-position:var(--tile-x) var(--tile-y);
+  border:1.5px solid #d9be829e;
+  box-shadow:0 12px 25px #001c1c65,inset 0 0 13px #021e1bcc,0 0 20px #afc6a515;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.ecosystem-name {
+  position:absolute; top:calc(100% + clamp(4px, .8cqw, 9px)); left:50%;
+  transform:translateX(-50%);
+  display:block; width:max-content; max-width:calc(var(--node-size) * 1.3);
+  text-align:center; font-weight:700; font-size:var(--label-size); line-height:1.18;
+  text-shadow:0 2px 9px #001a1b,0 1px 3px #001a1b;
+}
+.ecosystem-arrow { color:#f2cf94; font-size:.92em; }
+.ecosystem-position[data-active="true"] .ecosystem-art,
+.ecosystem-link:focus-visible .ecosystem-art {
+  transform:scale(1.065); border-color:#ffdfa1;
+  box-shadow:0 0 20px #ffda8455,0 0 2px #ffefc6,inset 0 0 10px #022b25aa;
+}
+.ecosystem-position[data-active="true"] .ecosystem-name { color:#ffe2a1; }
+.orbit-control {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  margin:10px auto 0; padding:9px 18px; min-height:44px;
+  border:1px solid #d7c18a80; border-radius:30px; font-size:13px; color:#fff;
+  transition:background .2s,border-color .2s;
+}
+.orbit-control:hover { background:#d7c18a16; border-color:#e6cd94; }
+.orbit-control span { color:var(--gold); }
+@media(max-width:750px) {
+  .ecosystem-stage { height:clamp(320px, 86vw, 480px); }
+  .products .showcase { gap:30px; }
+  .ecosystem-arrow { display:none; }
+}
+@media(max-width:360px) {
+  .ecosystem-stage { --node-size:54px; --hub-size:62px; --label-size:10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ecosystem-hub-ring,.ecosystem-float,.ecosystem-entry { animation:none!important; }
+}
