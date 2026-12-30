@@ -134,15 +134,15 @@ test("service links, highlighting, pointer and keyboard pause", async ({page}) =
  }
  await links.first().hover({force:true});
  await expect(stage).toHaveAttribute("data-running","false");
- await expect(stage.locator(".ecosystem-spoke").first()).toHaveAttribute("data-active","true");
+ await expect(stage.locator(".ecosystem-spoke").nth(5)).toHaveAttribute("data-active","true");
  await page.mouse.move(0,0);
  await expect(stage).toHaveAttribute("data-running","true");
  await links.nth(2).focus();
  await expect(stage).toHaveAttribute("data-running","false");
- await expect(stage.locator(".ecosystem-spoke").nth(2)).toHaveAttribute("data-active","true");
+ await expect(stage.locator(".ecosystem-spoke").nth(7)).toHaveAttribute("data-active","true");
  await page.keyboard.press("Tab");
  await expect(links.nth(3)).toBeFocused();
- await expect(stage.locator(".ecosystem-spoke").nth(3)).toHaveAttribute("data-active","true");
+ await expect(stage.locator(".ecosystem-spoke").nth(8)).toHaveAttribute("data-active","true");
  await links.nth(3).evaluate(el=>(el as HTMLElement).blur());
  await expect(stage).toHaveAttribute("data-running","true");
 });
