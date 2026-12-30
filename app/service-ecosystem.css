@@ -154,14 +154,6 @@
   box-shadow:0 0 20px #ffda8455,0 0 2px #ffefc6,inset 0 0 10px #022b25aa;
 }
 .ecosystem-position[data-active="true"] .ecosystem-name { color:#ffe2a1; }
-.orbit-control {
-  display:flex; align-items:center; justify-content:center; gap:8px;
-  margin:10px auto 0; padding:9px 18px; min-height:44px;
-  border:1px solid #d7c18a80; border-radius:30px; font-size:13px; color:#fff;
-  transition:background .2s,border-color .2s;
-}
-.orbit-control:hover { background:#d7c18a16; border-color:#e6cd94; }
-.orbit-control span { color:var(--gold); }
 @media(max-width:750px) {
   .ecosystem-stage { height:clamp(320px, 86vw, 480px); }
   .products .showcase { gap:30px; }
