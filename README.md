@@ -2,9 +2,13 @@
 
 An independent **BAZAARVISTAAR** design concept for review. BPN Fincap’s [official website](https://bpnfincap.com/) remains the source for transactions, enquiries and current terms.
 
-[Desktop](previews/desktop.jpg) · [Phone](previews/phone.jpg) · [Download the interactive demo](https://raw.githubusercontent.com/bazaarvistaardm/bpn/main/index.html)
+[Desktop](previews/desktop.jpg) · [Phone](previews/phone.jpg) · [Download the interactive demo](https://raw.githubusercontent.com/bazaarvistaardm/bpn/design/bpn-2027/index.html)
 
 ![Desktop homepage with the investment review and product navigation](previews/desktop.jpg)
+
+![Rotating product directory and side-by-side comparison](previews/compare.jpg)
+
+[Mobile product view](previews/orbit.jpg)
 
 ## Open the demo
 
@@ -22,7 +26,7 @@ Download `index.html` with GitHub’s **Download raw file** button and open the 
 | Area | What the demo does |
 | --- | --- |
 | Home | Shows the distributor details, product navigation, review contact options and client login handoff. |
-| Wealth products | Opens five product summaries and links to the original product pages. The five-step Wealth Ladder illustrates BPN’s product combinations. |
+| Wealth products | Compare any two of five products, pause the rotating illustrations and open summaries and links to the original product pages. The five-step Wealth Ladder illustrates BPN’s product combinations. |
 | About | Covers the company’s founding in July 2009, four team profiles and links to the company story and awards. |
 | Investor Zone | Groups six fund tools, eight calculators, downloads, videos, sign-up, contact and five other service links. These open existing BPN pages. |
 | Client access | Directs users to the external Investwell portal. No credential fields, tracking, storage, account creation or transactions run in this demo. |
@@ -41,6 +45,6 @@ Some destinations returned verification screens during research, including SIF, 
 
 ## Review scope
 
-Checked in Chromium at desktop, 768 px and 390 px frame widths. Tested the mobile menu, product panels, review options, client login handoff and calculator directory. No sign-in, submission or financial transaction was attempted.
+Checked in Qt WebEngine at 320, 390, 768 and 1440 px. Tested the product comparison, product dialogs, review and login prompts, a team profile, mobile menu and rotation controls. No sign-in, submission or financial transaction was attempted. The hero uses an AI-generated sailing scene.
 
 This is a static design review under BV-FIN-MFD-001 v1.0. A production build, server integrations and public hosting are outside this preview. DM Sans and Playfair Display are bundled with the SIL Open Font Licenses in the HTML.
