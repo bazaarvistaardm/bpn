@@ -23,7 +23,6 @@ export function ServiceEcosystem() {
     return () => media.removeEventListener("change", sync);
   }, []);
   const stage = useRef<HTMLDivElement>(null);
-  const [manualPause, setManualPause] = useState<boolean | null>(null);
   const [inView, setInView] = useState(false);
   const [hover, setHover] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
@@ -37,7 +36,7 @@ export function ServiceEcosystem() {
     return () => observer.disconnect();
   }, []);
 
-  const paused = manualPause ?? Boolean(reduced);
+  const paused = Boolean(reduced);
   const active = focused ?? hovered;
   const running = inView && !paused && !hover && focused === null;
 
@@ -93,9 +92,6 @@ export function ServiceEcosystem() {
           </div>
         ))}
       </div>
-      <button className="orbit-control" aria-pressed={paused} onClick={() => setManualPause(!paused)}>
-        <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span> {paused ? "Play rotation" : "Pause rotation"}
-      </button>
     </div>
   );
 }
