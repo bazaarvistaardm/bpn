@@ -1,50 +1,44 @@
 # BPN Fincap · Wealth & Alternatives
 
-An independent **BAZAARVISTAAR** design concept for review. BPN Fincap’s [official website](https://bpnfincap.com/) remains the source for transactions, enquiries and current terms.
+Independent BAZAARVISTAAR design concept, BV-FIN-MFD-001 v1.0. The official site remains the source for financial services, transactions and current terms. This project is for representation only and is not deployed.
 
-[Desktop](previews/desktop.jpg) · [Phone](previews/phone.jpg) · [Download the interactive demo](https://raw.githubusercontent.com/bazaarvistaardm/bpn/design/bpn-2027/index.html)
+![Desktop preview](docs/desktop.jpg)
 
-![Desktop homepage with the investment review and product navigation](previews/desktop.jpg)
+[Mobile preview](docs/mobile.jpg)
 
-![Rotating product directory and side-by-side comparison](previews/compare.jpg)
+## Development
 
-[Mobile product view](previews/orbit.jpg)
+Requires Node.js 22+ or 24 LTS. Exact versions are in package.json and the lockfile.
 
-## Open the demo
+```sh
+npm ci
+npm run dev
+npm run typecheck
+npm run build
+npx playwright install chromium
+npm test
+```
 
-Download `index.html` with GitHub’s **Download raw file** button and open the saved file in a browser. The page includes its fonts, images, styles and JavaScript. No install or server is required. External links need an internet connection.
+The production build exports static files to `out/`, suitable for static hosts when separately approved. `npm start` serves that directory on localhost:4173 for review. No publishing workflow or hosting configuration is included.
 
-<details>
-<summary>Phone preview</summary>
+## Architecture
 
-<img src="previews/phone.jpg" width="375" alt="BPN Fincap mobile design with the main actions above the landscape">
+- Next.js App Router and React with strict TypeScript.
+- Tailwind CSS 4 utilities plus a consolidated responsive stylesheet.
+- Motion for hero entrance and repeatable scroll reveals. CSS handles the rotating product illustrations with pause, hover, focus and reduced-motion controls.
+- Product summaries, risks, team information and investor resource links share one data module.
+- Original concept imagery and licensed self-hosted DM Sans and Playfair Display fonts are stored once in `public/`.
+- Five investment product dialogs and side-by-side comparisons. Investor resources include six fund tools, eight calculator links, four downloads/learning/contact links and five other service links.
+- External Investwell login and phone/email contact. No credentials, financial transactions, tracking or appointment submissions are collected by this preview.
 
-</details>
+## Verification
 
-## What to review
+Production static export and TypeScript checks pass. Playwright checks at 320, 390, 768 and 1440 px cover layout width, menu, comparison, product details, client login handoff, review contact, resources, team profile and disclosures. A fifth test checks reduced-motion behavior. Chromium 158 was used locally. Desktop and phone screenshots were captured from the production export.
 
-| Area | What the demo does |
-| --- | --- |
-| Home | Shows the distributor details, product navigation, review contact options and client login handoff. |
-| Wealth products | Compare any two of five products, pause the rotating illustrations and open summaries and links to the original product pages. The five-step Wealth Ladder illustrates BPN’s product combinations. |
-| About | Covers the company’s founding in July 2009, four team profiles and links to the company story and awards. |
-| Investor Zone | Groups six fund tools, eight calculators, downloads, videos, sign-up, contact and five other service links. These open existing BPN pages. |
-| Client access | Directs users to the external Investwell portal. No credential fields, tracking, storage, account creation or transactions run in this demo. |
-| Wealth reviews | Offers telephone and email contact. Selecting a contact method does not book an appointment. |
-| Disclosures | Shows the stated registrations, dates, risk and commission information, and links to BPN’s policies, SEBI and the code of conduct. |
+This migration preserves the existing design branch and its ancestor in commit history. The old self-contained HTML and previous screenshots are removed from the current tree. New screenshots show the migrated application.
 
-## Content checks
+## Regulatory and content limitations
 
-The starting points were BPN’s [homepage](https://bpnfincap.com/), [team](https://bpnfincap.com/our-team/), [contact page](https://bpnfincap.com/contact-us/), [fund tools](https://bpnfincap.com/past-sip-performance/) and [calculator directory](https://bpnfincap.com/sip-calculator/). The five featured products follow the homepage. Services from older navigation are grouped separately for confirmation. All illustrations and the concept mark are original to this preview. The team cards use initials in place of photographs.
+The source is the existing BPN website and prior design concept. Registration details, names, dates and experience are statements from BPN, not independently certified facts. BPN's MF registration expiry (20 July 2028) differs from the 19 July 2028 date in the HDFC Mutual Fund empanelled distributor list cited in the prior README. Confirm current credentials against certificates before publication. The logo is a concept mark; portraits are represented by initials. The cinematic sailing image is AI-generated. Obtain client approval and professional review before operational use.
 
-**Registration date to confirm.** BPN shows 20 July 2028 as the end of its mutual fund distributor registration. [HDFC Mutual Fund’s empanelled distributor list, row 6555](https://files.hdfcfund.com/s3fs-public/2026-08/List%20of%20Empaneled%20Mutual%20Funds%20Distributors.pdf#page=132) lists the same company and ARN 112902 with an end date of 19 July 2028. This preview preserves the BPN website date. Confirm it against the current ARN certificate before any operational use.
-
-The registration numbers, dates, roles and experience are statements from BPN’s site. Independent registration checks, an approved logo, licensed portraits and professional review of the financial and legal text remain outstanding. This preview makes no claim of compliance or endorsement.
-
-Some destinations returned verification screens during research, including SIF, PMS, GIFT City, commodity trading, downloads, educational videos, latest NAV and the education, marriage and HLV calculators. Their linked addresses are preserved. The linked code-of-conduct PDF and live third-party functionality also need checking. The demo contains original summaries and links to full policies.
-
-## Review scope
-
-Checked in Qt WebEngine at 320, 390, 768 and 1440 px. Tested the product comparison, product dialogs, review and login prompts, a team profile, mobile menu and rotation controls. No sign-in, submission or financial transaction was attempted. The hero uses an AI-generated sailing scene.
-
-This is a static design review under BV-FIN-MFD-001 v1.0. A production build, server integrations and public hosting are outside this preview. DM Sans and Playfair Display are bundled with the SIL Open Font Licenses in the HTML.
+The original registrations, risk warning, commission and direct-plan disclosures, policy links and investor links are retained. Existing external links have not been revalidated end-to-end; some destinations previously showed verification screens. No claim of regulatory compliance, endorsement or production authorization is made. The website remains noindex/nofollow and must not be deployed without separate approval.
