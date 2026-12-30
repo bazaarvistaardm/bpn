@@ -1,6 +1,5 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { products, source } from "./content";
 
@@ -13,7 +12,16 @@ const artPosition = (index: number) => ({
 }) as CSSProperties;
 
 export function ServiceEcosystem() {
-  const reduced = useReducedMotion();
+  // Use the same initial value in the HTML and first client render.
+  // The actual preference is read after hydration, before an in-view orbit runs.
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
   const stage = useRef<HTMLDivElement>(null);
   const [manualPause, setManualPause] = useState<boolean | null>(null);
   const [inView, setInView] = useState(false);

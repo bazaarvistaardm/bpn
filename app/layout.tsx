@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
- title: "BPN Fincap | Wealth & Alternatives | Design concept",
- description: "Independent BAZAARVISTAAR demonstration of BPN Fincap's investment distribution website.",
+ title: "BPN Fincap | A Legacy of Trust | BAZAARVISTAAR Design Concept",
+ description: "A tailored BAZAARVISTAAR website concept for BPN Fincap, featuring its Lucknow heritage, published wealth products and team.",
  robots: { index: false, follow: false, noarchive: true },
  referrer: "no-referrer"
 };

@@ -16,7 +16,9 @@ for(const width of sizes){
   const art=await page.locator(".ecosystem-art").first().evaluate(e=>getComputedStyle(e).backgroundImage);
   expect(art).toContain(".webp");
   const logo=await page.locator(".ecosystem-logo").evaluate(e=>getComputedStyle(e).backgroundImage);
-  for(const image of [hero,art,logo]){const url=image.match(/url\(["\']?(.*?)["\']?\)/)?.[1];expect(url).toBeTruthy();expect((await page.request.get(url!)).ok()).toBe(true)}
+  const profileArt=await page.locator(".profile-graphic").first().evaluate(e=>getComputedStyle(e).backgroundImage);
+  const headerLogo=await page.locator(".brand-official").first().evaluate(e=>getComputedStyle(e).backgroundImage);
+  for(const image of [hero,art,logo,profileArt,headerLogo]){const url=image.match(/url\(["\']?(.*?)["\']?\)/)?.[1];expect(url).toBeTruthy();expect((await page.request.get(url!)).ok()).toBe(true)}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   if(width<=750){await page.getByRole("button",{name:"Open navigation"}).click();await expect(page.getByRole("link",{name:"About Us",exact:true})).toBeVisible();await page.getByRole("button",{name:"Close navigation"}).click()}
   await page.getByRole("button",{name:"Client Login"}).click();
@@ -43,9 +45,18 @@ for(const width of sizes){
   await expect(page.locator(".resource-grid a")).toHaveCount(8);
   await page.getByRole("button",{name:"Downloads & Learning"}).click();
   await expect(page.locator(".resource-grid a")).toHaveCount(4);
+  await expect(page.locator(".profile")).toHaveCount(4);
   await page.getByRole("button",{name:"A.K. Nigam"}).click();
   await expect(page.getByRole("dialog")).toContainText("CEO & Director");
   await page.keyboard.press("Escape");
+  await expect(page.locator(".service-entry")).toHaveCount(5);
+  await page.locator(".service-entry").first().click();
+  await expect(page.getByRole("dialog")).toContainText("What to check");
+  await expect(page.getByRole("link",{name:"View on BPN Fincap"})).toHaveAttribute("href","https://bpnfincap.com/life-insurance/");
+  await page.keyboard.press("Escape");
+  await page.getByLabel("What would you like to discuss?").selectOption("GIFT City Funds");
+  const emailHref=await page.getByRole("link",{name:"Email the BPN team"}).getAttribute("href");
+  expect(decodeURIComponent(emailHref!)).toContain("BPN Fincap enquiry — GIFT City Funds");
   await expect(page.locator("footer")).toContainText("Mutual Fund investments are subject to market risks");
   await expect(page.locator("footer")).toContainText("trail commission");
   expect(errors).toEqual([]);expect(badAssets).toEqual([]);
@@ -154,7 +165,10 @@ test("touch tap follows the product page without a hover prerequisite", async ({
  try {
   await context.route("https://bpnfincap.com/mutual-funds/",route=>route.fulfill({status:200,body:"Product link destination"}));
   const page=await context.newPage();
+  const errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
   await page.goto("./");
+  await expect(page.getByRole("button",{name:"Play rotation"})).toBeVisible();
   const stage=page.locator(".ecosystem-stage");
   await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute("data-running","false");
@@ -165,5 +179,26 @@ test("touch tap follows the product page without a hover prerequisite", async ({
   const productPage=await popup;
   await productPage.waitForLoadState();
   await expect(productPage).toHaveURL("https://bpnfincap.com/mutual-funds/");
+  expect(errors).toEqual([]);
  } finally { await context.close(); }
+});
+
+test("all supporting services and member profiles are accurate links within the presentation",async({page})=>{
+ await page.goto("./");
+ const slugs=["life-insurance","fixed-deposit","equity","commodity-trading","currency-trading"];
+ for(let index=0;index<slugs.length;index++){
+  await page.locator(".service-entry").nth(index).click();
+  await expect(page.getByRole("link",{name:"View on BPN Fincap"})).toHaveAttribute("href","https://bpnfincap.com/"+slugs[index]+"/");
+  await page.keyboard.press("Escape");
+ }
+ const people=[["A.K. Nigam","CEO & Director"],["Namita Nigam","Director"],["Kanika Gupta","Corporate Psychologist"],["Ekta Nigam","Manager Elite Group"]];
+ for(const [name,role] of people){
+  await page.getByRole("button",{name:new RegExp(name.replaceAll(".","\\."))}).click();
+  const dialog=page.getByRole("dialog");
+  await expect(dialog.getByRole("heading",{name,exact:true})).toBeVisible();
+  await expect(dialog).toContainText(role);
+  await expect(dialog.getByRole("link",{name:"Team profiles at BPN"})).toHaveAttribute("href","https://bpnfincap.com/our-team/");
+  await page.keyboard.press("Escape");
+ }
+ await expect(page.locator("meta[name=robots]")).toHaveAttribute("content",/noindex/);
 });
