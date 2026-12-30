@@ -6,7 +6,9 @@
     "build": "next build",
     "start": "node scripts/serve.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "playwright test"
+    "test": "playwright test",
+    "build:pages": "node scripts/build-pages.mjs",
+    "test:pages": "node scripts/test-pages.mjs"
   },
   "keywords": [],
   "type": "module",

@@ -1,3 +1,11 @@
 import type { NextConfig } from "next";
-const config: NextConfig = { output: "export", trailingSlash: true, images: { unoptimized: true } };
+
+// The GitHub Pages project is hosted under /bpn/. Local development can
+// continue at the origin root; the Pages build opts into its public base path.
+const config: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  basePath: process.env.BPN_BASE_PATH ?? "",
+  images: { unoptimized: true },
+};
 export default config;
