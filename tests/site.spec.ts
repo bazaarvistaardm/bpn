@@ -36,11 +36,8 @@ for(const width of sizes){
    await expect(page.getByRole("dialog")).toContainText("What to check");
    await page.keyboard.press("Escape");
   }
-  const control=page.getByRole("button",{name:"Pause rotation"});
-  await control.scrollIntoViewIfNeeded();
-  await control.click();
-  await expect(page.getByRole("button",{name:"Play rotation"})).toBeVisible();
-  await page.getByRole("button",{name:"Play rotation"}).click();
+  await expect(page.locator(".orbit-control")).toHaveCount(0);
+  await expect(page.getByRole("link",{name:"Official website"})).toHaveCount(0);
   await page.getByRole("button",{name:"Financial Calculators"}).click();
   await expect(page.locator(".resource-grid a")).toHaveCount(8);
   await page.getByRole("button",{name:"Downloads & Learning"}).click();
@@ -64,7 +61,7 @@ for(const width of sizes){
 }
 test("reduced motion starts rotation paused",async({page})=>{
  await page.emulateMedia({reducedMotion:"reduce"});await page.goto("./");
- await expect(page.getByRole("button",{name:"Play rotation"})).toBeVisible();
+ await expect(page.locator(".ecosystem-stage")).toHaveAttribute("data-running","false");
 });
 
 for (const width of sizes) {
@@ -156,7 +153,7 @@ test("service links, highlighting, pointer and keyboard pause", async ({page}) =
  await page.keyboard.press("Tab");
  await expect(links.nth(3)).toBeFocused();
  await expect(stage.locator(".ecosystem-spoke").nth(3)).toHaveAttribute("data-active","true");
- await page.getByRole("button",{name:"Pause rotation"}).focus();
+ await links.nth(3).blur();
  await expect(stage).toHaveAttribute("data-running","true");
 });
 
@@ -168,7 +165,7 @@ test("touch tap follows the product page without a hover prerequisite", async ({
   const errors:string[]=[];
   page.on("pageerror",e=>errors.push(e.message));
   await page.goto("./");
-  await expect(page.getByRole("button",{name:"Play rotation"})).toBeVisible();
+  await expect(page.locator(".ecosystem-stage")).toHaveAttribute("data-running","false");
   const stage=page.locator(".ecosystem-stage");
   await stage.scrollIntoViewIfNeeded();
   await expect(stage).toHaveAttribute("data-running","false");
