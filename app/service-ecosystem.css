@@ -1,6 +1,5 @@
-/* Elliptical layout: a single shared angle keeps all five spokes in sync.
-   Translation is proportional to the stage, then every link counter-rotates
-   against its frame to keep both its visual and its text upright. */
+/* Two responsive ellipses, ten separate products, one shared 36-second phase.
+   Each graphic counter-rotates to keep labels upright as both rings revolve. */
 @property --bpn-orbit-angle {
   syntax: "<angle>";
   inherits: true;
@@ -17,16 +16,17 @@
 .service-ecosystem { width: 100%; margin-inline: auto; }
 .ecosystem-stage {
   --bpn-orbit-angle: 0deg;
-  --node-size: clamp(54px, 12.3cqw, 132px);
-  --hub-size: clamp(66px, 16cqw, 166px);
-  --label-size: clamp(10px, 1.65cqw, 16px);
+  --node-size: clamp(43px, 10cqw, 104px);
+  --inner-node-size: clamp(39px, 8cqw, 84px);
+  --hub-size: clamp(54px, 11.5cqw, 122px);
+  --label-size: clamp(9px, 1.4cqw, 14px);
   --theta: calc(var(--bpn-orbit-angle) + var(--phase, 0deg));
   position: relative;
   isolation: isolate;
   overflow: clip;
   container-type: inline-size;
   width: min(100%, 1060px);
-  height: clamp(285px, 53vw, 610px);
+  height: clamp(510px, 74vw, 780px);
   margin: auto;
   background: radial-gradient(ellipse at center, #50807429, #3d746d0c 38%, transparent 70%);
   animation: bpn-orbital-clock 36s linear infinite;
@@ -96,11 +96,16 @@
 .ecosystem-position {
   --theta:calc(var(--bpn-orbit-angle) + var(--phase));
   position:absolute; inset:0;
-  transform:translate(calc(37% * cos(var(--theta))),calc(32% * sin(var(--theta))));
+  --orbit-x:35%;
+  --orbit-y:33%;
+  transform:translate(calc(var(--orbit-x) * cos(var(--theta))),calc(var(--orbit-y) * sin(var(--theta))));
   pointer-events:none;
   z-index:3;
 }
 .ecosystem-position[data-active="true"] { z-index:4; }
+.ecosystem-position.ecosystem-inner { --orbit-x:20%; --orbit-y:20%; }
+.ecosystem-inner .ecosystem-link { width:var(--inner-node-size); }
+.ecosystem-inner .ecosystem-name { max-width:calc(var(--inner-node-size) * 1.45); }
 .ecosystem-upright-frame {
   position:absolute; left:50%; top:50%;
   width:0; height:0;
@@ -140,6 +145,12 @@
   box-shadow:0 12px 25px #001c1c65,inset 0 0 13px #021e1bcc,0 0 20px #afc6a515;
   transition:transform .25s,border-color .25s,box-shadow .25s;
 }
+.ecosystem-service-art {
+  background-image:none;
+  background:radial-gradient(circle at 28% 20%,#356c5c,#0a3232 66%,#052328);
+  overflow:hidden;
+}
+.ecosystem-service-svg {display:block;width:100%;height:100%;filter:drop-shadow(0 3px 4px #05262a88);}
 .ecosystem-name {
   position:absolute; top:calc(100% + clamp(4px, .8cqw, 9px)); left:50%;
   transform:translateX(-50%);
@@ -155,13 +166,19 @@
 }
 .ecosystem-position[data-active="true"] .ecosystem-name { color:#ffe2a1; }
 @media(max-width:750px) {
-  .ecosystem-stage { height:clamp(320px, 86vw, 480px); }
+  .ecosystem-stage {
+    --node-size:clamp(42px, 13cqw, 58px);
+    --inner-node-size:clamp(37px, 11.5cqw, 49px);
+    --hub-size:clamp(52px, 17cqw, 70px);
+    --label-size:clamp(9px, 2.7cqw, 12px);
+    height:clamp(485px, 126vw, 600px);
+  }
   .products .showcase { gap:30px; }
   .ecosystem-arrow { display:none; }
 }
 @media(max-width:360px) {
-  .ecosystem-stage { --node-size:54px; --hub-size:62px; --label-size:10px; }
+  .ecosystem-stage { --node-size:42px; --inner-node-size:37px; --hub-size:52px; --label-size:9px; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .ecosystem-hub-ring,.ecosystem-float,.ecosystem-entry { animation:none!important; }
+  .ecosystem-hub-ring,.ecosystem-float,.ecosystem-entry,.ecosystem-stage { animation:none!important; }
 }
