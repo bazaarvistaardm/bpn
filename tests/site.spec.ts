@@ -245,7 +245,7 @@ for (const viewport of auditViewports) {
    const nav=el.querySelector("nav")!;
    const menuVisible=getComputedStyle(menu).display!=="none";
    const right=menuVisible?menu.getBoundingClientRect():nav.getBoundingClientRect();
-   return brand.right>login.left+1||login.right>right.left+1;
+   return menuVisible ? (brand.right>login.left+1||login.right>right.left+1) : (brand.right>right.left+1||right.right>login.left+1);
   });
   expect(headerCollision,"header elements overlap").toBe(false);
   if(viewport.width<=750){
