@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { resolve, extname, sep } from "node:path";
-const root=resolve("out"), base=process.env.BPN_BASE_PATH || "", types={".html":"text/html; charset=utf-8",".js":"text/javascript",".css":"text/css",".webp":"image/webp",".png":"image/png",".woff":"font/woff",".txt":"text/plain; charset=utf-8"};
+const root=resolve("out"), base=process.env.SAMPLE_BASE_PATH || "", types={".html":"text/html; charset=utf-8",".js":"text/javascript",".css":"text/css",".webp":"image/webp",".png":"image/png",".woff":"font/woff",".txt":"text/plain; charset=utf-8"};
 createServer((req,res)=>{
  try {
   let requestPath=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
