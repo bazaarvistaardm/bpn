@@ -18,9 +18,9 @@ const position = (index: number) => {
   } as CSSProperties;
 };
 
-function ServiceArtwork({index}:{index:number}) {
-  const metal = "bpn-metal-" + index;
-  const emerald = "bpn-emerald-" + index;
+export function ServiceArtwork({index,instance="orbit"}:{index:number;instance?:string}) {
+  const metal = "bv-metal-"+instance+"-"+index;
+  const emerald = "bv-emerald-"+instance+"-"+index;
   const base = <><ellipse cx="50" cy="77" rx="29" ry="8" fill="#041d1e" opacity=".65" /><ellipse cx="50" cy="72" rx="28" ry="8" fill="#c6a767" opacity=".65" /></>;
   let art;
   switch(index) {
@@ -43,9 +43,9 @@ function ServiceArtwork({index}:{index:number}) {
     <defs>
       <linearGradient id={metal} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff3bd"/><stop offset=".45" stopColor="#caa459"/><stop offset=".72" stopColor="#836a3d"/><stop offset="1" stopColor="#e6cf86"/></linearGradient>
       <radialGradient id={emerald} cx=".3" cy=".25" r=".85"><stop stopColor="#95d3b7"/><stop offset=".28" stopColor="#3a927b"/><stop offset=".7" stopColor="#13544c"/><stop offset="1" stopColor="#062b30"/></radialGradient>
-      <radialGradient id={"bpn-bg-"+index} cx=".3" cy=".2" r=".9"><stop stopColor="#315f53"/><stop offset=".55" stopColor="#0d423d"/><stop offset="1" stopColor="#04252b"/></radialGradient>
+      <radialGradient id={"bv-bg-"+instance+"-"+index} cx=".3" cy=".2" r=".9"><stop stopColor="#315f53"/><stop offset=".55" stopColor="#0d423d"/><stop offset="1" stopColor="#04252b"/></radialGradient>
     </defs>
-    <circle cx="50" cy="50" r="48" fill={"url(#bpn-bg-"+index+")"}/>
+    <circle cx="50" cy="50" r="48" fill={"url(#bv-bg-"+instance+"-"+index+")"}/>
     <ellipse cx="33" cy="23" rx="23" ry="13" fill="#e0fff4" opacity=".08" />
     {art}
     <circle cx="50" cy="50" r="46.5" fill="none" stroke="#f5d9a1" strokeWidth=".8" opacity=".5"/>
