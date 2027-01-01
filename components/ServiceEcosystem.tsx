@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { products, additionalServices, source } from "./content";
+import { products, additionalServices } from "./content";
 
 const services = [
   ...products.map((p, i) => ({...p, ring: "inner" as const, art: i})),
@@ -52,7 +52,7 @@ function ServiceArtwork({index}:{index:number}) {
   </svg>;
 }
 
-export function ServiceEcosystem() {
+export function ServiceEcosystem({onSelect}:{onSelect:(index:number)=>void}) {
   const [reduced, setReduced] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
@@ -79,7 +79,7 @@ export function ServiceEcosystem() {
   const running = inView && !reduced && !hover && focused === null;
   return <div className="service-ecosystem">
     <div ref={stage} className="ecosystem-stage" role="group"
-      aria-label="BPN Fincap ten-service, dual-ring wealth ecosystem"
+      aria-label="BAZAARVISTAAR ten-service, dual-ring wealth ecosystem"
       data-visible={inView} data-running={running}
       onPointerEnter={e => {if(e.pointerType==="mouse")setHover(true);}}
       onPointerLeave={() => {setHover(false);setHovered(null);}}
@@ -102,14 +102,14 @@ export function ServiceEcosystem() {
           </g>)}
         </g>
       </svg>
-      <div className="ecosystem-hub" role="img" aria-label="BPN Fincap company logo">
+      <div className="ecosystem-hub" role="img" aria-label="BAZAARVISTAAR company logo">
         <span className="ecosystem-hub-ring" aria-hidden="true"/>
-        <span className="ecosystem-sphere" aria-hidden="true"><span className="ecosystem-logo"/></span>
+        <span className="ecosystem-sphere" aria-hidden="true"><span className="ecosystem-logo">BV</span></span>
       </div>
       {services.map((p,i) => <div key={p.slug} className={"ecosystem-position ecosystem-"+p.ring} style={position(i)} data-active={active===i}>
         <div className="ecosystem-upright-frame"><a className="ecosystem-link"
-          href={source+p.slug+"/"} target="_blank" rel="noopener noreferrer"
-          aria-label={p.name+" service page (opens in new tab)"}
+          href="#products" onClick={e=>{e.preventDefault();onSelect(i);}}
+          aria-label={p.name+" service details"}
           onPointerEnter={e => {if(e.pointerType==="mouse")setHovered(i);}}
           onPointerLeave={() => setHovered(null)}
           onFocus={() => setFocused(i)}
