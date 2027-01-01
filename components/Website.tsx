@@ -50,18 +50,24 @@ const stories = [
 ];
 
 function Testimonials(){
+ const [paused,setPaused]=useState(false);
+ const reduced=useReducedMotion();
  return <section id="testimonials" className="section stories" aria-labelledby="stories-title">
-  <div className="wrap">
-   <Reveal>
-    <Tag>Sample testimonials</Tag>
-    <h2 id="stories-title">In investors’ words</h2>
-    <p>These fictional examples illustrate the template. They are not client endorsements.</p>
-   </Reveal>
-   <div className="stories-grid">
-    {stories.map(([topic,quote])=><Reveal key={topic}>
-     <figure><figcaption>{topic}</figcaption><blockquote>“{quote}”</blockquote></figure>
-    </Reveal>)}
-   </div>
+  <div className="wrap"><Tag>Sample testimonials</Tag><h2 id="stories-title">In investors’ words</h2><p>These fictional examples illustrate the template. They are not client endorsements.</p>
+  <style>{`
+  .stories .ticker-window{overflow:hidden;margin-top:24px;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+  .stories .ticker-track{display:flex;width:max-content;animation:sample-story-ticker 54s linear infinite;will-change:transform}
+  .stories .ticker-group{display:flex;gap:18px;padding-right:18px;flex:none}
+  .stories .ticker-card{box-sizing:border-box;width:clamp(270px,29vw,410px);padding:22px;border:1px solid #d9bb7e45;border-radius:16px;background:#ffffff08}
+  .stories .ticker-card blockquote{font:400 17px/1.6 DM,Arial,sans-serif;margin:12px 0 0}
+  .stories .ticker-card figcaption{font-size:12px}
+  .stories .ticker-window:hover .ticker-track,.stories .ticker-window:focus-within .ticker-track,.stories .ticker-track[data-paused=true]{animation-play-state:paused}
+  .stories .ticker-control{margin-top:14px;background:transparent;color:var(--gold);border:1px solid #d9bb7e65;border-radius:20px;padding:7px 15px;font:inherit;font-size:12px;cursor:pointer}
+  @keyframes sample-story-ticker{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.stories .ticker-track{animation:none;transform:none}.stories .ticker-window{overflow-x:auto;mask-image:none}.stories .ticker-group[aria-hidden=true]{display:none}}
+  `}</style>
+  <div className="ticker-window" tabIndex={0} aria-label="Sample testimonial cards"><div className="ticker-track" data-paused={paused||!!reduced}>{[0,1].map(copy=><div className="ticker-group" key={copy} aria-hidden={copy===1?true:undefined}>{stories.map(([topic,quote])=><figure className="ticker-card" key={topic}><figcaption>{topic}</figcaption><blockquote>“{quote}”</blockquote></figure>)}</div>)}</div></div>
+  {!reduced&&<button className="ticker-control" type="button" aria-pressed={paused} onClick={()=>setPaused(p=>!p)}>{paused?"Play testimonials":"Pause testimonials"}</button>}
   </div>
  </section>
 }
