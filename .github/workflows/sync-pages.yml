@@ -10,6 +10,8 @@ on:
       - 'next.config.ts'
       - 'scripts/build-pages.mjs'
       - 'scripts/test-pages.mjs'
+      - 'playwright.config.ts'
+      - 'scripts/serve.mjs'
       - 'app/service-ecosystem.css'
       - 'tests/site.spec.ts'
       - 'app/globals.css'
