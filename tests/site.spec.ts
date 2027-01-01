@@ -34,6 +34,10 @@ for(const width of sizes){
   await page.getByRole("button",{name:"Request a Review"}).click();
   await expect(page.getByRole("dialog")).toContainText("configured for the distributor");
   await page.getByRole("button",{name:"Close",exact:true}).click();
+  await expect(page.locator(".compare")).toHaveCount(0);
+  await expect(page.locator("#testimonials blockquote")).toHaveCount(3);
+  await page.getByRole("button",{name:"Knowledge Center"}).click();
+  await expect(page.locator("#investor .compare")).toBeVisible();
   const first=page.getByLabel("First product"),second=page.getByLabel("Second product");
   for(let i=0;i<5;i++){
    await first.selectOption(String(i));
@@ -187,7 +191,7 @@ for (const viewport of auditViewports) {
   page.on("pageerror",e=>errors.push(e.message));
   await page.goto("./");
   await page.evaluate(()=>document.fonts.ready);
-  const selectors=["header",".hero",".facts","#products",".ecosystem-stage",".compare","#services","#ladder","#about","#investor","#contact","footer"];
+  const selectors=["header",".hero",".facts","#products",".ecosystem-stage","#testimonials","#services","#ladder","#about","#investor","#contact","footer"];
   for(const selector of selectors){
    const node=page.locator(selector).first();
    await expect(node).toBeVisible();

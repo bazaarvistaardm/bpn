@@ -6,13 +6,6 @@
   initial-value: 0deg;
 }
 
-.products .showcase {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(30px, 4vw, 60px);
-  align-items: stretch;
-}
-.products .compare { width: min(100%, 850px); margin-inline: auto; }
 .service-ecosystem { width: 100%; margin-inline: auto; }
 .ecosystem-stage {
   --bv-orbit-angle: 0deg;
@@ -168,7 +161,7 @@
     --label-size:clamp(9px, 2.7cqw, 12px);
     height:clamp(485px, 126vw, 600px);
   }
-  .products .showcase { gap:30px; }
+
   .ecosystem-arrow { display:none; }
 }
 @media(max-width:360px) {
