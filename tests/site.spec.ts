@@ -35,7 +35,9 @@ for(const width of sizes){
   await expect(page.getByRole("dialog")).toContainText("configured for the distributor");
   await page.getByRole("button",{name:"Close",exact:true}).click();
   await expect(page.locator(".compare")).toHaveCount(0);
-  await expect(page.locator("#testimonials blockquote")).toHaveCount(3);
+  await expect(page.locator("#testimonials .ticker-group:not([aria-hidden=true]) blockquote")).toHaveCount(3);
+  await expect(page.locator("#testimonials .ticker-group[aria-hidden=true] blockquote")).toHaveCount(3);
+  await expect(page.locator("#testimonials .review-head")).toHaveCount(6);
   await page.getByRole("button",{name:"Knowledge Center"}).click();
   await expect(page.locator("#investor .compare")).toBeVisible();
   const first=page.getByLabel("First product"),second=page.getByLabel("Second product");
