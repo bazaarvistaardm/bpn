@@ -57,5 +57,5 @@ function Details({detail,close}:{detail:Detail|null;close:()=>void}){
 }
 export function Website(){
  const [detail,setDetail]=useState<Detail|null>(null);
- return <><a className="skip" href="#main">Skip to content</a><Header open={setDetail}/><main id="main"><Hero open={setDetail}/><Features/><Products open={setDetail}/><AdditionalServices open={setDetail}/><Ladder/><About open={setDetail}/><Investor/><Contact/></main><Footer/><Details detail={detail} close={()=>setDetail(null)}/></>
+ return <><a className="skip" href="#main">Skip to content</a><Header open={setDetail}/><main id="main"><Hero open={setDetail}/><Features/><Products open={setDetail}/><AdditionalServices open={setDetail}/><Ladder/><About/><Investor/><Contact/></main><Footer/><Details detail={detail} close={()=>setDetail(null)}/></>
 }
