@@ -1,4 +1,3 @@
-export const source = "#products";
 export const products = [
   {
     "name": "Mutual Funds",
