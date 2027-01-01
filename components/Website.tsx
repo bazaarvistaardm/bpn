@@ -50,15 +50,13 @@ const stories = [
 ];
 
 function Testimonials(){
- const [paused,setPaused]=useState(false);
- const reduced=useReducedMotion();
  return <section id="testimonials" className="section stories" aria-labelledby="stories-title">
   <div className="wrap"><Tag>Sample testimonials</Tag><h2 id="stories-title">In investors’ words</h2><p>These fictional examples illustrate the template. They are not client endorsements.</p>
   <style>{`
-  .stories .ticker-window{overflow:hidden;margin-top:24px;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-  .stories .ticker-track{display:flex;width:max-content;animation:sample-story-ticker 54s linear infinite;will-change:transform}
+  .stories{background:radial-gradient(ellipse at top right,#12644e,transparent 70%),#043c30}.stories .ticker-window{overflow:hidden;margin-top:24px;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+  .stories .ticker-track{display:flex;width:max-content;animation:sample-story-ticker 36s linear infinite;will-change:transform}
   .stories .ticker-group{display:flex;gap:18px;padding-right:18px;flex:none}
-  .stories .ticker-card{box-sizing:border-box;width:clamp(270px,29vw,410px);padding:22px;border:1px solid #d9bb7e45;border-radius:16px;background:#ffffff08}
+  .stories .ticker-card{box-sizing:border-box;width:clamp(270px,29vw,360px);margin:0;flex:none;box-shadow:0 8px 24px #001c1940}
   .stories .ticker-card{background:#fffdf8;color:#25332f;border:1px solid #e3e5df;padding:18px;border-radius:12px}.stories .review-head{display:flex;align-items:center;gap:11px}.stories .review-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#dcebe3;color:#164c3c;font-weight:700;flex:none}.stories .review-name{font-size:14px;font-weight:700;color:#202b27}.stories .review-meta{font-size:11px;color:#59645e;margin-top:3px}.stories .review-stars{color:#986800;letter-spacing:2px;font-size:17px;margin-top:12px}.stories .review-stars small{font-size:10px;letter-spacing:0;color:#59645e;margin-left:8px}.stories .ticker-card blockquote{font:400 14px/1.6 DM,Arial,sans-serif;margin:9px 0 0;color:#35423b}
   .stories .ticker-card figcaption{font-size:12px}
   .stories .ticker-window:hover .ticker-track,.stories .ticker-window:focus-within .ticker-track,.stories .ticker-track[data-paused=true]{animation-play-state:paused}
@@ -66,8 +64,8 @@ function Testimonials(){
   @keyframes sample-story-ticker{to{transform:translateX(-50%)}}
   @media(prefers-reduced-motion:reduce){.stories .ticker-track{animation:none;transform:none}.stories .ticker-window{overflow-x:auto;mask-image:none}.stories .ticker-group[aria-hidden=true]{display:none}}
   `}</style>
-  <div className="ticker-window" tabIndex={0} aria-label="Sample testimonial cards"><div className="ticker-track" data-paused={paused||!!reduced}>{[0,1].map(copy=><div className="ticker-group" key={copy} aria-hidden={copy===1?true:undefined}>{stories.map(([topic,quote])=><figure className="ticker-card" key={topic}><figcaption className="review-head"><span className="review-avatar" aria-hidden="true">{topic.split(" ").map(w=>w[0]).join("")}</span><span><span className="review-name">{topic}</span><span className="review-meta" style={{display:"block"}}>Fictional reviewer · Sample</span></span></figcaption><div className="review-stars" aria-label="Illustrative five-star rating">★★★★★ <small>Sample rating</small></div><blockquote>{quote}</blockquote></figure>)}</div>)}</div></div>
-  {!reduced&&<button className="ticker-control" type="button" aria-pressed={paused} onClick={()=>setPaused(p=>!p)}>{paused?"Play testimonials":"Pause testimonials"}</button>}
+  <div className="ticker-window" tabIndex={0} aria-label="Sample testimonial cards"><div className="ticker-track">{[0,1].map(copy=><div className="ticker-group" key={copy} aria-hidden={copy===1?true:undefined}>{stories.map(([topic,quote])=><figure className="ticker-card" key={topic}><figcaption className="review-head"><span className="review-avatar" aria-hidden="true">{topic.split(" ").map(w=>w[0]).join("")}</span><span><span className="review-name">{topic}</span><span className="review-meta" style={{display:"block"}}>Fictional reviewer · Sample</span></span></figcaption><div className="review-stars" aria-label="Illustrative five-star rating">★★★★★ <small>Sample rating</small></div><blockquote>{quote}</blockquote></figure>)}</div>)}</div></div>
+
   </div>
  </section>
 }
