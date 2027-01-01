@@ -79,7 +79,7 @@
 }
 .ecosystem-logo {
   position:relative; width:78%; aspect-ratio:18/7;
-  background:url("./assets/images/bpn-official-logo.png") center/contain no-repeat;
+  background:none;display:grid;place-items:center;font-weight:800;color:#073b35;font-size:clamp(16px,3cqw,34px);
   mix-blend-mode:multiply;
 }
 .ecosystem-hub-ring {
