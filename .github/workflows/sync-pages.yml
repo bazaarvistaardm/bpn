@@ -1,9 +1,15 @@
-name: Build and verify BPN GitHub Pages preview
+name: Build and verify BAZAARVISTAAR sample2 GitHub Pages preview
 on:
   push:
     branches: [main]
     paths:
       - 'components/ServiceEcosystem.tsx'
+      - 'components/Website.tsx'
+      - 'components/content.ts'
+      - 'app/layout.tsx'
+      - 'next.config.ts'
+      - 'scripts/build-pages.mjs'
+      - 'scripts/test-pages.mjs'
       - 'app/service-ecosystem.css'
       - 'tests/site.spec.ts'
       - 'app/globals.css'
@@ -14,7 +20,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: bpn-pages-source-build
+  group: sample2-pages-source-build
   cancel-in-progress: false
 
 jobs:
@@ -35,7 +41,7 @@ jobs:
         run: npm ci
       - name: TypeScript verification
         run: npm run typecheck
-      - name: Build Next.js static export for /bpn/
+      - name: Build Next.js static export for /sample2/
         run: npm run build:pages
       - name: Install Chromium for responsive tests
         run: npx playwright install --with-deps chromium
@@ -47,7 +53,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Publish verified dual-ring BPN preview [skip ci]"
+            git commit -m "Publish verified BAZAARVISTAAR MFD sample [skip ci]"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
