@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
  title: "BAZAARVISTAAR | Sample Template for MFDs",
- description: "A customizable mutual fund distributor website design demonstration.", featuring its Lucknow heritage, published wealth products and team.",
+  description: "Customizable BAZAARVISTAAR demonstration website for mutual fund distributors.",
  robots: { index: false, follow: false, noarchive: true },
  referrer: "no-referrer"
 };
