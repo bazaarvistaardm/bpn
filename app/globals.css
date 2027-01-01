@@ -36,7 +36,7 @@ nav a:hover,.link:hover,.footnav a:hover{text-decoration:underline;text-underlin
 .login{min-height:44px;white-space:nowrap}
 .hamb{display:none;font-size:25px;padding:4px}
 .hero{isolation:isolate;position:relative;overflow:hidden;background:#021719;color:white}
-.hero-image{position:absolute;inset:0;background:linear-gradient(90deg,#001719ae,#00171988 48%,transparent 74%),radial-gradient(ellipse at 80% 40%,#46766a,#062b2a 65%) 72% center/cover no-repeat;transform-origin:76% center;z-index:-1}
+.hero-image{position:absolute;inset:0;background:linear-gradient(90deg,#001719aa,#001719b8 47%,transparent 73%),url("./assets/images/skyline.webp") 72% center/cover no-repeat;transform-origin:76% center;z-index:-1}
 .hero-inner{min-height:clamp(500px,40vw,780px);display:flex;align-items:center;padding-block:66px}
 .tag{display:flex;align-items:center;gap:13px;color:#886020;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;font-weight:700;line-height:1.4}
 .tag:before{content:"";width:35px;height:1px;background:currentColor;flex-shrink:0}
@@ -52,7 +52,7 @@ nav a:hover,.link:hover,.footnav a:hover{text-decoration:underline;text-underlin
 .products{background:radial-gradient(ellipse at 25% 48%,#145756,#062f33 48%,#041f24);color:#fffef9}
 .sectionhead{align-items:end;margin-bottom:28px}.sectionhead h2{margin-bottom:0}
 .link{font-weight:700;font-size:14px}
-.art{display:block;aspect-ratio:1;background-image:url("./assets/images/panels.webp");background-size:510% auto;background-position:calc(.24% + var(--i)*24.88%) 42%;border-radius:50%;width:70%;border:2px solid #f0e6c8;box-shadow:0 8px 24px #001c1655;transition:scale .2s}
+.art{display:block;aspect-ratio:1;background-image:url("./assets/images/investments.webp");background-size:300% 200%;background-position:var(--tile-x) var(--tile-y);border-radius:50%;width:70%;border:2px solid #f0e6c8;box-shadow:0 8px 24px #001c1655;transition:scale .2s}
 .compare{background:#fffdf6;color:var(--ink);border-radius:20px;padding:clamp(20px,2.6vw,40px)}
 .compare h3{margin-bottom:22px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -85,7 +85,7 @@ dialog::backdrop{background:#051f1ec2;backdrop-filter:blur(4px)}
 .detail-art{max-width:200px;margin:0 auto 20px}.detail-art .art{width:100%}
 @media(max-width:1050px){.wrap{width:92%}.top-contact a:first-child{display:none}.header-inner{gap:10px}nav{gap:15px;font-size:13px}.compare{max-width:650px;margin:auto;width:100%}.teamgrid{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:750px){html{scroll-padding-top:72px}.long-reg{display:none}.short-reg{display:inline}.top-inner{min-height:31px;font-size:10px;gap:5px}.header-inner{height:65px}.login{margin-left:auto;min-height:38px;font-size:12px;padding:7px 12px}.hamb{display:block}nav{position:absolute;left:0;right:0;top:100%;display:none;background:white;box-shadow:0 12px 24px #0001;padding:14px 5%;flex-direction:column;align-items:stretch;gap:0;font-size:15px}nav.open{display:flex}nav a{padding:12px;border-bottom:1px solid var(--line)}
-.hero-image{top:auto;height:70vw;background:linear-gradient(#021719,transparent 30%),radial-gradient(ellipse at 80% 40%,#46766a,#062b2a 65%) 80% bottom/cover no-repeat;transform-origin:70% bottom}
+.hero-image{top:auto;height:70vw;background:linear-gradient(#021719,transparent 30%),url("./assets/images/skyline.webp") 90% bottom/cover no-repeat;transform-origin:70% bottom}
 .hero-inner{min-height:0;padding:36px 0 67vw}.hero h1{font-size:clamp(31px,9.1vw,55px)}.hero p{font-size:15px}.actions{margin-top:20px;gap:8px}.actions .btn{font-size:clamp(11px,3.1vw,14px);min-height:44px;padding:8px 12px}
 .facts{grid-template-columns:repeat(2,1fr);padding:22px 0;gap:20px 12px}.fact{gap:8px}.fact>span{font-size:24px}.fact strong{font-size:13px}.fact small{font-size:11px}
 .section{padding-block:44px}.sectionhead,.contact-inner,.foothead,.end{flex-direction:column;align-items:start;gap:12px}.sectionhead h2{margin-bottom:0}.compare{padding:18px}.pair{gap:12px}.choice,.pair select{font-size:13px}.steps{grid-template-columns:1fr;gap:18px;margin:26px 0}.steps li{padding-left:60px;position:relative}.steps span{position:absolute;left:0;top:0}.steps b{margin-top:0}.steps strong{font-size:18px}.story{grid-template-columns:1fr;padding:22px;gap:10px}#team{padding-top:40px}.tabs{gap:6px}.tabs button{font-size:12px;padding:8px 12px}.resource-grid{grid-template-columns:1fr}.regs{grid-template-columns:1fr;gap:18px}.dialog-copy{padding:36px 22px 24px}.contact{padding-block:40px}}
@@ -93,11 +93,9 @@ dialog::backdrop{background:#051f1ec2;backdrop-filter:blur(4px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}.hero-image{transform:none!important}}
 
 
-/* A tailored BPN client-presentation design. Original logo, artwork and
-   editorial profile cards replace the generic identity and profile tiles. */
 .brand .brand-official{display:block;width:154px;aspect-ratio:18/7;background:none}
 footer .brand .brand-official{width:158px;background-color:#fffdf9;border:5px solid #fffdf9;border-radius:4px}
-.hero h1{max-width:820px}
+.hero h1{max-width:820px;font-size:clamp(38px,4.7vw,80px);letter-spacing:-.035em}
 .section-intro{max-width:650px;font-size:16px;color:var(--body);line-height:1.7;margin:-10px 0 28px}
 .products .section-intro{color:#d7e7de;margin:17px 0 0}
 .product-section-links{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex-shrink:0;padding-bottom:2px}
@@ -207,14 +205,23 @@ footer .brand .brand-official{width:158px;background-color:#fffdf9;border:5px so
 .service-menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;border:0}
 .service-entry{position:relative;isolation:isolate;overflow:hidden;grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:280px;padding:24px;border:1px solid #d9d7ca;border-radius:22px;background:linear-gradient(145deg,#fffdf7,#e8eee5);box-shadow:0 12px 30px #143b3510;transition:box-shadow .3s,border-color .3s}
 .service-entry:nth-child(-n+2){grid-column:span 3}
-.service-entry:first-child{background:linear-gradient(135deg,#092e2d,#18564b);color:#fffdf6;border-color:#a38c59}
-.service-entry:first-child .service-entry-copy>span{color:#e8ca8f}
-.service-entry:first-child .service-entry-copy>small{color:#e3eee6}
-.service-entry:hover,.service-entry:focus-visible{padding:24px;background:linear-gradient(145deg,#fffdf7,#e0e9df);box-shadow:0 18px 40px #143b3520;border-color:#a38c59}
-.service-entry:first-child:hover,.service-entry:first-child:focus-visible{background:linear-gradient(135deg,#092e2d,#206458)}
-.service-card-art{display:block;width:108px;height:108px;align-self:flex-end;margin-bottom:10px;filter:drop-shadow(0 10px 12px #123c3540);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.service-card-art svg{width:100%;height:100%;display:block}
-.service-entry:hover .service-card-art{transform:translateY(-5px) rotate(-4deg)}
+
+.service-entry,.service-entry:hover,.service-entry:focus-visible{
+ background:radial-gradient(ellipse at 78% 20%,#164d43,transparent 64%),#031f20;
+ color:#fffdf6;border-color:#426456;gap:12px;
+}
+.service-entry-copy>span{color:#e8ca8f}
+.service-entry-copy>small{color:#d1e2dc}
+.service-entry:hover,.service-entry:focus-visible{padding:24px;box-shadow:0 18px 40px #143b3530;border-color:#d2af69}
+.art.support-art,.service-card-art{background-image:url("./assets/images/services.webp")}
+.service-card-art{
+ display:block;width:clamp(156px,15vw,210px);aspect-ratio:1;align-self:center;
+ background-size:300% 200%;background-position:var(--tile-x) var(--tile-y);
+ mask-image:radial-gradient(circle,#000 48%,transparent 71%);
+ transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.service-entry:is(:hover,:focus-visible) .service-card-art{transform:scale(1.08)}
+.service-entry-arrow{background:#08282288;color:#f3d69d}
 .service-entry-copy{width:100%;padding-right:0}
 .service-entry-copy>small{max-width:none}
 .service-entry-arrow{position:absolute;top:20px;left:24px}
@@ -223,5 +230,5 @@ footer .brand .brand-official{width:158px;background-color:#fffdf9;border:5px so
 dialog[open]{animation:sample-dialog-in .25s ease-out}
 @keyframes sample-dialog-in{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:900px){.service-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.service-entry,.service-entry:nth-child(-n+2){grid-column:span 1}.service-entry:first-child{grid-column:span 2}}
-@media(max-width:520px){.service-menu{grid-template-columns:minmax(0,1fr);gap:12px}.service-entry,.service-entry:nth-child(-n+2),.service-entry:first-child{grid-column:span 1;min-height:220px;padding:18px}.service-entry:hover,.service-entry:focus-visible{padding:18px}.service-card-art{width:82px;height:82px}.service-entry-arrow{left:18px;top:18px}}
+@media(max-width:520px){.service-menu{grid-template-columns:minmax(0,1fr);gap:12px}.service-entry,.service-entry:nth-child(-n+2),.service-entry:first-child{grid-column:span 1;min-height:220px;padding:18px}.service-entry:hover,.service-entry:focus-visible{padding:18px}.service-card-art{width:160px}.service-entry-arrow{left:18px;top:18px}}
 @media(prefers-reduced-motion:reduce){.service-entry,.service-card-art,.btn,.resource,.steps li{transform:none!important}dialog[open]{animation:none}}

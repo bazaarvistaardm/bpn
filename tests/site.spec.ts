@@ -13,6 +13,15 @@ for(const width of sizes){
   expect(await page.evaluate(()=>document.fonts.check("16px DM") && document.fonts.check("32px PF"))).toBe(true);
   const hero=await page.locator(".hero-image").evaluate(e=>getComputedStyle(e).backgroundImage);
   expect(hero).toContain("gradient");
+  expect(hero).toContain("skyline");
+  for (const selector of [".ecosystem-art", ".service-card-art"]) {
+    const tiles = await page.locator(selector).evaluateAll(nodes => nodes.map(node => {
+      const style = getComputedStyle(node);
+      return style.backgroundImage + style.backgroundPosition;
+    }));
+    expect(tiles.every(tile => tile.includes(".webp"))).toBe(true);
+    expect(new Set(tiles).size).toBe(selector === ".ecosystem-art" ? 10 : 5);
+  }
   const art=await page.locator(".ecosystem-art").first().evaluate(e=>getComputedStyle(e).backgroundImage);
   expect(art).toContain(".webp");
   await expect(page.locator(".sample-brand").first()).toContainText("BAZAARVISTAAR");
@@ -68,7 +77,7 @@ for (const width of sizes) {
   await expect(stage.locator(".ecosystem-outer")).toHaveCount(5);
   await page.waitForTimeout(1250);
   const result=await stage.evaluate(async element => {
-    const rotation=element.getAnimations().find(a=>a instanceof CSSAnimation && a.animationName==="bpn-orbital-clock")!;
+    const rotation=element.getAnimations().find(a=>a instanceof CSSAnimation && a.animationName==="bv-orbital-clock")!;
     const duration=rotation.effect!.getTiming().duration;
     rotation.pause();
     await rotation.ready;
@@ -158,7 +167,7 @@ test("sample has no BPN identities or registration claims",async ({page})=>{
 });
 
 /**
- * Cross-device page-wide layout audit: run on the generated /bpn static export.
+ * Cross-device page-wide layout audit: run on the generated /sample2 static export.
  * Check actual visible contents (not just the root scrollWidth), navigation,
  * dialogs, focus and every major section. No physical-device claim is implied.
  */
